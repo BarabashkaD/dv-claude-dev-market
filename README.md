@@ -52,7 +52,7 @@ route and a standalone `.agents/skills` route; hosts do not merge duplicates.
 
 | Plugin | What it does |
 |---|---|
-| [`dv-freecad-print-workflow`](plugins/dv-freecad-print-workflow) | Version 2.0.0: an evolving, incomplete collection that completes FreeCAD design before Bambu Studio preparation, with seven skills, a bundled shell wrapper and a GUI macro template (stage decisions, zone edits, headless analysis, GUI macro, MCP for the live window, enclosure engineering, print verification) and a Claude-only worker agent. Static checks plus limited GUI smoke runs; not live-qualified. |
+| [`dv-freecad-print-workflow`](plugins/dv-freecad-print-workflow) | Version 3.0.0 includes eight skills for snap-fit sizing, editable FreeCAD latch pairs, enclosure design, local edits, headless checks, GUI macros, live MCP work and Bambu Studio preparation. Includes the English Bayer guide, a shell wrapper, a macro template and a Claude-only worker. See [migration and evidence](plugins/dv-freecad-print-workflow/README.md). |
 
 For this plugin, `category` is marketplace-entry metadata only. Its plugin manifest contains supported identity/version/description/author/repository/keywords fields, with no category or plugin dependency field.
 

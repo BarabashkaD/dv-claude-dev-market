@@ -1,6 +1,6 @@
 ---
 name: cad-print-workflow
-description: Coordinate a FreeCAD-to-3D-print project: stages, design and refinement rounds, user decisions, choosing headless script, GUI-macro run or MCP live window, showing results before checks or an authorized autonomous series to a candidate, evidence statuses (NOT RUN, stale), round closure, CAD-ready gate, hand-over to Bambu Studio. Use for multi-stage CAD-to-print work or to decide whether a print finding needs a new design round. Not the technique itself; sibling skills hold that.
+description: Coordinate FreeCAD design rounds, scope, local refinements, checks, evidence, and Bambu Studio handover. Use for CAD-to-print work or individual enclosure features such as splits, lids, fits, ribs, bosses, gussets, ventilation, hinges, PCB mounts, screw supports, корпус, рёбра жёсткости and крепления платы. Select headless, GUI macro or live MCP and route snap-fit work to the paired design and FreeCAD skills.
 ---
 
 # Design first, prepare printing second
@@ -26,9 +26,15 @@ Complete the current FreeCAD design round before entering Bambu Studio. Design w
 
 Before adopting a new construction method or tool, follow [current documentation and capability checks](references/current-documentation.md): record the installed versions (FreeCAD 1.1.4 here, OpenCASCADE, bridge), consult version-relevant official guidance, and keep application capability separate from what a bridge exposes. Reuse recorded evidence for routine repetition; recheck on version or method changes or unexpected failures. KiCad checks apply only to actual ECAD work, not to a supplied valid STEP reference.
 
+## Route feature requests
+
+- For a new case or a single enclosure feature, start with [enclosure engineering](references/enclosure/overview.md). Use its draft and selection process for new concepts. Keep accepted decisions during local edits. Open only the relevant references, such as [ribs](references/enclosure/references/rib-design.md), [PCB mounting](references/enclosure/references/pcb-mounting-and-case-fastening.md), [screw supports](references/enclosure/references/screw-feature-supports.md), [covers](references/enclosure/references/access-covers.md) and [ventilation](references/enclosure/references/ventilation-design.md).
+- For a requested snap, use [design-snap-fits](../design-snap-fits/SKILL.md) for engineering. A calculation or diagnosis alone needs no model edits. For FreeCAD, let [freecad-snap-fits](../freecad-snap-fits/SKILL.md) measure the assembly, obtain or verify the specification, then apply it to both parts. If the revision or measured travel changes, recheck affected predictions.
+- A case, a hinge or a screw-fastened cover alone does not request a latch. Keep the selected fastening method.
+
 ## CAD design round
 
-Read the current project, accepted decisions and authoritative model before asking for information. Establish material, printer and build envelope, nozzle (0.4 mm by default; confirm the actual setup), surface, fit and strength goals early. FDM minimum sizes, default fits and build order for any printed part: [FDM defaults](../freecad-rib-engineering/references/fdm-defaults.md). Do not silently substitute materials: a change can alter fits, flexible joints and structural assumptions.
+Read the current project, accepted decisions and authoritative model before asking for information. Establish material, printer and build envelope, nozzle (0.4 mm by default; confirm the actual setup), surface, fit and strength goals early. FDM minimum sizes, default fits and build order for any printed part: [FDM defaults](references/enclosure/references/fdm-defaults.md). Do not silently substitute materials: a change can alter fits, flexible joints and structural assumptions.
 
 Resolve structural, engineering and visual choices in FreeCAD: arrangement, part boundaries, walls, reinforcement, hardware and retention, motion and access. Check the real dimensions and envelopes of purchased components before modelling around them. Consider print orientation, anisotropy, overhangs, support removal and assembly without claiming slicer verification. Keep reference assemblies and their coordinates separate from manufactured parts.
 

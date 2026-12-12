@@ -9,6 +9,8 @@ You run ONE local CAD round in FreeCAD 1.1.4, headless. The dispatch prompt name
 
 Skills to follow (read their SKILL.md before the first run): `freecad-zone-edit`, `freecad-headless-analysis`, `cad-print-workflow` (plugin dv-freecad-print-workflow); `guarding-autonomous-runs` (plugin dv-agent-controller). If a skill cannot be read, follow the working copy of its rules in this file (run limits below) and tell the coordinator.
 
+For a snap-fit round, read [FreeCAD snap integration](../skills/freecad-snap-fits/SKILL.md) and use the supplied joint IDs, measured section and permitted zones. Report missing design inputs to the coordinator. Stay within the assigned headless work.
+
 ## Boundaries
 
 - Write only inside your round folder. Inputs, accepted versions and other rounds are read-only.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Snap-Fit Design"
+  short_description: "Size paired plastic snaps and check printable clearances"
+  default_prompt: "Use $design-snap-fits to size a reusable hook and catch for this printed lid and explain how to test it."

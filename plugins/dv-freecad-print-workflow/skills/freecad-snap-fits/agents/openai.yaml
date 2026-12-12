@@ -1,0 +1,4 @@
+interface:
+  display_name: "FreeCAD Snap-Fits"
+  short_description: "Build and retrofit editable snap pairs in FreeCAD"
+  default_prompt: "Use $freecad-snap-fits to add two editable latch pairs to this FreeCAD model while preserving its existing features."

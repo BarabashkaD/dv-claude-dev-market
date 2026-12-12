@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0
+
+- Retire `freecad-rib-engineering`. Route enclosure work through `cad-print-workflow` with all 13 reference topics and 10 concept illustrations. See the [migration table](README.md#migration-from-200).
+- Add `design-snap-fits` for mechanism selection, the shared 23-field clip vocabulary, engineering checks and printed coupons. Derive working travel from the path and tolerances.
+- Add `freecad-snap-fits` for paired construction, controlled changes to existing solids, per-instance overrides, motion and locality checks. Keep all three existing CAD execution routes.
+- Include a single offline English Bayer Markdown reference with original illustrations, page views and separate engineering notes.
+
 ## 2.0.0
 
 Reworked around three ways of working: headless scripts for analysis and checks, a separate GUI-macro run for files a person opens, and MCP for the live window only. "MCP-preferred execution" is dropped.
