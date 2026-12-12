@@ -1,18 +1,37 @@
-# FreeCAD and print workflow · 2.0.0
+# FreeCAD and print workflow · 3.0.0
 
-Seven skills for editable FreeCAD design followed by Bambu Studio print preparation, with a bundled shell wrapper and a GUI macro template. This package adds no MCP server, installer, hook, CAD generator, slicer or printer-dispatch code.
+Eight skills for snap-fit engineering, editable FreeCAD design and Bambu Studio print preparation, with a bundled shell wrapper and a GUI macro template. This package adds no MCP server, installer, hook, CAD generator, slicer or printer-dispatch code.
 
-Status: 2.0.0 is an evolving, incomplete skill collection. It has static checks plus limited GUI smoke runs and manual review; it is not live-qualified.
+See [validation](VALIDATION.md) for tested scenarios and remaining gaps. Physical fit and endurance depend on the printed parts.
 
 ## Skills
 
-- [cad-print-workflow](skills/cad-print-workflow/SKILL.md): decisions, local refinement rounds, coherent changes, CAD readiness, print preparation and return-to-design rules.
+- [cad-print-workflow](skills/cad-print-workflow/SKILL.md) manages [enclosure design](skills/cad-print-workflow/references/enclosure/overview.md), FDM defaults, decisions, local refinement rounds and CAD readiness.
 - [freecad-mcp-operations](skills/freecad-mcp-operations/SKILL.md): use the existing FreeCAD MCP bridge for the user's live window, safely and preserving native editable features.
-- [freecad-rib-engineering](skills/freecad-rib-engineering/SKILL.md): configurable enclosure, rib, screw-support, interface, cover, ventilation and PCB mounting guidance.
+- [design-snap-fits](skills/design-snap-fits/SKILL.md) selects, sizes and checks both sides of a plastic snap without requiring CAD.
+- [freecad-snap-fits](skills/freecad-snap-fits/SKILL.md) builds and verifies paired features in new or existing models, including repeated and locally adjustable latches.
 - [bambu-print-preparation](skills/bambu-print-preparation/SKILL.md): prepare accepted geometry, inspect actual layers/supports and classify findings.
 - [freecad-zone-edit](skills/freecad-zone-edit/SKILL.md): local edits to a finished solid with zone guards.
 - [freecad-headless-analysis](skills/freecad-headless-analysis/SKILL.md): numeric headless checks and measurements, with a quiet wrapper script.
 - [freecad-gui-macro](skills/freecad-gui-macro/SKILL.md): a separate GUI-macro run for files a person opens and for view properties.
+
+## Migration from 2.0.0
+
+Replace explicit calls to `freecad-rib-engineering` when updating saved prompts. Its standalone entry is retired. All other existing skill names remain available.
+
+| Request | Start here |
+|---|---|
+| Choose wall thickness, split a case, add vents, ribs, PCB mounts, hinge or screw supports | `cad-print-workflow` and its enclosure references |
+| Size a hook or investigate a broken latch | `design-snap-fits` |
+| Add two catches to a finished lid or move only the right latch | `freecad-snap-fits`. It obtains a design from the shared engineering skill when needed. |
+
+The [23 existing clip parameters](skills/design-snap-fits/references/snap-fit-spec.md) retain their names. Map custom model properties to the shared specification. Existing models need no automatic renaming. For a hinge alone, retain the hinge workflow.
+
+For example, ask “Check this hook for a 1 mm entry stroke and 1.3 mm release stroke” or “Встрой в готовый органайзер две защёлки, сохрани шарнир и сделай правую пару независимо регулируемой”.
+
+### Offline reference
+
+The [English Bayer guide](skills/design-snap-fits/references/bayer/Plastic_Snap_fit_design.md) includes all 26 pages, 29 numbered figures and three tables. Open the [figure index](skills/design-snap-fits/references/bayer/README.md) for the drawings or the [engineering notes](skills/design-snap-fits/references/bayer/Snap_fit_engineering_notes.md#issues) for interpretation and errata. Keep all relative files together. Distinguish molded-material examples from printed test data.
 
 ## Workflow
 
@@ -47,7 +66,14 @@ same skills through both routes or assume duplicate names are merged.
 
 ## Claude marketplace install
 
-From the marketplace, install `dv-freecad-print-workflow@dv-claude-dev-market`. Update the marketplace first if it is already configured. Installation provides instructions and assets, not application installation or proof of live compatibility. Back up custom skill changes outside discoverable skill directories; avoid duplicate copies of these skill names. Verify discovery in a fresh session using the host's current supported workflow.
+On an already configured marketplace, update the catalog before installing.
+
+```text
+/plugin marketplace update dv-claude-dev-market
+/plugin install dv-freecad-print-workflow --marketplace BarabashkaD/dv-claude-dev-market
+```
+
+The plugin identifier is `dv-freecad-print-workflow@dv-claude-dev-market`. Installation provides instructions and assets, not application installation or proof of live compatibility. Back up custom skill changes outside discoverable skill directories; avoid duplicate copies of these skill names. Verify discovery in a fresh session using the host's current supported workflow.
 
 For standalone authoring, use the host's supported `.agents/skills` location as a separate route from plugin installation. Do not assume a fixed installation path, leave duplicate older versions in other discoverable locations, or combine standalone copies with the plugin route; back up existing customizations first and verify discovery in a fresh session.
 
@@ -59,7 +85,7 @@ To remove or revert, use the host's supported plugin removal/version workflow an
 
 Structural joint rules, gusset counts, default cover shortlist and visual-first discussion are package defaults, not universal manufacturing standards or assumptions about every user. Explicit project requirements and user choices take precedence. Dimensions require local engineering review; no concept image establishes fit, strength, cooling, printability or service life.
 
-The 10 bundled illustrations are AI-generated conceptual references, not validated CAD or production drawings. No new images were generated for this release. Only embedded caBX/C2PA correlation metadata was removed from the public copies; decoded pixel data is unchanged. Authenticated content credentials are therefore not retained; the AI-generated origin is disclosed here.
+The 10 enclosure concept illustrations are AI-generated conceptual references, not validated CAD or production drawings. The Bayer reproductions have separate attribution in [provenance](PROVENANCE.md). Only embedded caBX/C2PA correlation metadata was removed from the public copies; decoded pixel data is unchanged. Authenticated content credentials are therefore not retained; the AI-generated origin is disclosed here.
 
 ## Verification and licensing
 

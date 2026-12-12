@@ -1,6 +1,12 @@
 # Public provenance and licensing
 
-Package status: 2.0.0 is an evolving, incomplete skill collection. Static checks and manual review do not establish live FreeCAD/Bambu qualification.
+See [validation results](VALIDATION.md) for the evidence behind version 3.0.0.
+
+## Plastic snap joints
+
+The module includes the English Markdown transcription of Bayer MaterialScience, [Snap-Fit Joints for Plastics — A Design Guide](skills/design-snap-fits/references/bayer/Plastic_Snap_fit_design.md), prepared from the supplied 26-page PDF. [Source page views](skills/design-snap-fits/references/bayer/Original_pages.md), diagrams, tables and original notices accompany it. The [companion analysis](skills/design-snap-fits/references/bayer/Snap_fit_engineering_notes.md) distinguishes printed statements, approximate graph readings and independent calculations. Printing advice, the named parameter record and the FreeCAD procedure are separate engineering guidance.
+
+The Bayer material retains its original attribution and notices. No redistribution license was supplied with this transcription. Confirm permission for the intended distribution before publishing the complete guide. The Apache license below covers the specified adaptation only.
 
 ## Historical adaptation and licensing
 

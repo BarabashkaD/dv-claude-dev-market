@@ -77,8 +77,8 @@
     },
     {
       "name": "dv-freecad-print-workflow",
-      "description": "Sequential FreeCAD design and Bambu Studio print preparation with configurable enclosure engineering guidance: headless analysis and zone edits, a GUI macro for files a person opens, and MCP for the live window.",
-      "version": "2.0.0",
+      "description": "Size plastic snap-fit pairs, retrofit editable FreeCAD enclosures and prepare accepted designs for Bambu Studio. Includes headless and zone checks, GUI macros and live MCP guidance.",
+      "version": "3.0.0",
       "keywords": [
         "freecad",
         "bambu-studio",
@@ -86,6 +86,7 @@
         "fdm",
         "3d-printing",
         "enclosures",
+        "snap-fit",
         "mcp"
       ],
       "category": "engineering",

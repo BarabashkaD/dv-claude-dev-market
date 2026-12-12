@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dv-freecad-print-workflow",
-  "version": "2.0.0",
-  "description": "Sequential FreeCAD design and Bambu Studio print preparation with configurable enclosure engineering guidance: headless analysis and zone edits, a GUI macro for files a person opens, and MCP for the live window.",
+  "version": "3.0.0",
+  "description": "Size plastic snap-fit pairs, retrofit editable FreeCAD enclosures and prepare accepted designs for Bambu Studio. Includes headless and zone checks, GUI macros and live MCP guidance.",
   "author": {
     "name": "BarabashkaD"
   },
@@ -14,14 +14,15 @@
     "fdm",
     "3d-printing",
     "enclosures",
+    "snap-fit",
     "mcp"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "FreeCAD Print Workflow",
-        "shortDescription": "Design in FreeCAD with headless checks, then prepare accepted geometry for Bambu Studio",
-        "longDescription": "A seven-skill workflow for FreeCAD design completion: zone edits, headless analysis, a GUI macro for files a person opens, MCP operations for the live window, configurable enclosure guidance and Bambu Studio print preparation.",
+        "shortDescription": "Design snap fits and enclosures in FreeCAD, then prepare prints",
+        "longDescription": "Eight skills cover plastic snap-fit sizing, the offline Bayer guide, editable latch pairs, enclosure engineering, zone edits, headless analysis, GUI macros, live MCP operation and Bambu Studio print preparation.",
         "developerName": "BarabashkaD",
         "category": "Engineering",
         "defaultPrompt": [
